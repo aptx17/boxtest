@@ -25,7 +25,7 @@ jobs:
       - name: move deb packages to publish
         run: |
           mkdir -p publish
-          find . -maxdepth 1 -type f -name '*.deb' ! -name '*-dbg*.deb' -exec mv -- {} publish/ +
+          find . -maxdepth 1 -type f -name '*.deb' ! -name '*-dbg*.deb' -exec mv -- {} publish/ \;
           
       - name: Git push assets to "release" branch
         run: |
