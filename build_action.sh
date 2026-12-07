@@ -6,9 +6,9 @@ apt install -y apt-utils bc bison build-essential cpio debhelper dpkg-dev flex g
 apt build-dep -y linux
 
 # download kernel source
-wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.121.tar.xz
-tar -xf linux-6.12.121.tar.xz
-cd linux-6.12.121 || exit
+wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.123.tar.xz
+tar -xf linux-6.12.123.tar.xz
+cd linux-6.12.123 || exit
 
 # apply patches
 cp ../convert_official_linux-6.12.x_src_to_bbrplus.patch ./
