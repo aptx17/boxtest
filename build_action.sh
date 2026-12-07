@@ -2,7 +2,7 @@
 
 # install dep
 apt update -y
-apt install -y wget jq gpg xz-utils make gcc flex bison dpkg-dev bc rsync kmod cpio zstd libssl-dev libelf-dev apt-utils git build-essential libncurses5-dev gcc-multilib g++-multilib python3 python3-pip python3-ply debhelper
+apt install -y apt-utils bc bison build-essential cpio debhelper dpkg-dev flex g++-multilib gcc gcc-multilib git gpg jq kmod libelf-dev libncurses-dev libssl-dev make python3 python3-pip python3-ply rsync wget xz-utils zstd
 apt build-dep -y linux
 
 # download kernel source
