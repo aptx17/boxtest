@@ -6,16 +6,16 @@ apt install -y wget jq gpg xz-utils make gcc flex bison dpkg-dev bc rsync kmod c
 apt build-dep -y linux
 
 # download kernel source
-wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.161.tar.xz
-tar -xf linux-6.6.161.tar.xz
-cd linux-6.6.161 || exit
+wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.121.tar.xz
+tar -xf linux-6.12.121.tar.xz
+cd linux-6.12.121 || exit
 
 # apply patches
-cp ../convert_official_linux-6.6.x_src_to_bbrplus.patch ./
-patch -p1 < convert_official_linux-6.6.x_src_to_bbrplus.patch
+cp ../convert_official_linux-6.12.x_src_to_bbrplus.patch ./
+patch -p1 < convert_official_linux-6.12.x_src_to_bbrplus.patch
 
 # x86-config
-cp -f ../.config ./
+cp -f ../x86/6.12.x/.config ./
 make oldconfig
 
 # disable debug info & module signing
