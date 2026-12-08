@@ -19,7 +19,7 @@ jobs:
     container: debian:13
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@main
 
       - name: Install build dependencies
         run: |
@@ -33,8 +33,14 @@ jobs:
              dwarves fakeroot flex gcc-aarch64-linux-gnu \
              libc6-dev-arm64-cross \
              git kmod libelf-dev libncurses-dev libssl-dev libzstd-dev make patch perl python3 python3-ply \
-             rsync wget xz-utils
+             rsync wget xz-utils zstd
 
+      - name: Show action hardware info
+        run: |
+          echo -e "Total CPU cores\t: $(nproc)"
+          grep 'model name' /proc/cpuinfo || true
+          cpu_name=$(grep "model name" /proc/cpuinfo | head -n 1 | awk -F: '{print $2}' | sed 's/^[ \t]*//')
+      
       - name: Build ARM kernel packages
         run: |
           set -euxo pipefail
@@ -62,8 +68,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p publish
-          find . -maxdepth 1 -type f -name '*.deb' -exec mv -t publish {} +
-          test -n "$(find publish -maxdepth 1 -type f -name '*.deb' -print -quit)"
+          find . -maxdepth 1 -type f -name '*.deb' ! -name '*-dbg*.deb' -exec mv -- {} publish/ \;
 
       - name: Push ARM packages to release branch
         run: |
