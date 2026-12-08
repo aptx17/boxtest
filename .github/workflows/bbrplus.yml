@@ -23,7 +23,6 @@ jobs:
           echo -e "Total CPU cores\t: $(nproc)"
           grep 'model name' /proc/cpuinfo || true
           cpu_name=$(grep "model name" /proc/cpuinfo | head -n 1 | awk -F: '{print $2}' | sed 's/^[ \t]*//')
-          free -h
       
       - name: Build
         run: |
