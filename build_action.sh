@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # add deb-src to sources.list
-sed -i "/deb-src/s/# //g" /etc/apt/sources.list
+sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
 
 # install dep
 apt update -y
